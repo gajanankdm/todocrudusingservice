@@ -1,0 +1,21 @@
+<ul class="list-group" *ngIf="todoArr.length>0;else todo">
+    <li *ngFor="let todo of todoArr;trackBy: trackByTodoId" class="list-group-item d-flex justify-content-between">
+       
+        <strong>
+{{todo.todoItem}}
+        </strong>
+
+<div>
+<button (click)="onedit(todo)" class="btn btn-sm btn-primary mr-3">edit</button>
+<button (click)="onremove(todo.todoId)" class="btn btn-sm btn-danger">remove</button>
+</div>
+
+
+    </li>
+</ul>
+
+<ng-template #todo>
+    <p class="alert alert-danger">
+        no todo is available!!!
+    </p>
+</ng-template>
